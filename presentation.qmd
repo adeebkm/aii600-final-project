@@ -1,5 +1,7 @@
 ---
-title: "Project title"
+title: "How many rooms should a city hotel oversell?"
+subtitle: "Forecasting last-week cancellations at a Lisbon hotel"
+author: "Adeeb Khaja Mohamed"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +13,37 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+**Seven days before each arrival date, oversell the 25th-percentile forecast of late cancellations.**
+
+- On an average date that is **1 to 2 rooms** (1.6).
+- On dates with few bookings it is **zero**.
+- The rule comes from the two costs: an empty room loses €101, a guest turned away costs €302, so oversell only as far as a 25% chance of having gone too far.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+On 243 held-out arrival dates (January to August 2017), cost per date:
+
+| Policy | € per date |
+|---|---:|
+| Do not oversell | 275 |
+| One flat cancellation rate | 280 |
+| **Model (logistic regression)** | **236** |
+
+- **€39 per date saved, about €14,400 a year.**
+- The model knows *which* bookings are risky: one made 7 days ahead has a 15% chance of cancelling late, one made 200 days ahead 6%, a returning guest about 1%.
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+**A guest is turned away on about 1 date in 5** (19% of held-out dates; 72 guests over 243 dates).
+
+- The model over-predicts: it expected **1,208** late cancellations in 2017 and **665** happened. The hotel's rate kept falling after the training period.
+- The saving is fragile. With a tighter, equally reasonable estimate of the spread, it drops from €39 to **€5 per date**.
+- The file has no hotel capacity. On dates the hotel would not fill, overselling gains nothing.
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+**Perfect foresight would be worth €236 per date, about €86,000 a year.** The model captures €14,400 of that.
+
+- A fancier model is not the way there: a neural network cost **more** on the held-out dates (€255 against €236).
+- Cancellations come in clumps (groups, events). Explaining half of that clumping is worth about **€27,800 a year**, twice what the model saves today.
+- So the next euro goes on data, not modelling: group blocks, events, and the hotel's occupancy.
