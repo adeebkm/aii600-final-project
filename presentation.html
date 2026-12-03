@@ -1155,7 +1155,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">How many rooms should a city hotel oversell?</h1>
-  <p class="subtitle">Forecasting last-week cancellations at a Lisbon hotel</p>
+  <p class="subtitle">Predicting last-minute cancellations at a Lisbon hotel</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1168,59 +1168,59 @@ Adeeb Khaja Mohamed
 </section>
 <section id="action" class="slide level2">
 <h2>Action</h2>
-<p><strong>Seven days before each arrival date, oversell the 25th-percentile forecast of late cancellations.</strong></p>
+<p><strong>One week before each night, sell 1 or 2 more rooms than the hotel has. On quiet nights, sell none.</strong></p>
 <ul>
-<li>On an average date that is <strong>1 to 2 rooms</strong> (1.6).</li>
-<li>On dates with few bookings it is <strong>zero</strong>.</li>
-<li>The rule comes from the two costs: an empty room loses €101, a guest turned away costs €302, so oversell only as far as a 25% chance of having gone too far.</li>
+<li>Some guests cancel in the last week. Their room sits empty, and the hotel loses <strong>€101</strong>.</li>
+<li>But if too few cancel, a guest with a booking has no room and is sent to another hotel. That costs about <strong>€302</strong>.</li>
+<li>Sending a guest away costs three times more, so play it safe: <strong>sell only the extra rooms you are 75% sure cancellations will free up.</strong></li>
 </ul>
 </section>
 <section id="reason" class="slide level2">
 <h2>Reason</h2>
-<p>On 243 held-out arrival dates (January to August 2017), cost per date:</p>
+<p>Tested on <strong>243 nights in 2017</strong> that the model never saw. Average money lost per night:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Policy</th>
-<th style="text-align: right;">€ per date</th>
+<th>Strategy</th>
+<th style="text-align: right;">€ lost per night</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Do not oversell</td>
+<td>Sell no extra rooms</td>
 <td style="text-align: right;">275</td>
 </tr>
 <tr class="even">
-<td>One flat cancellation rate</td>
+<td>Treat every booking as equally likely to cancel</td>
 <td style="text-align: right;">280</td>
 </tr>
 <tr class="odd">
-<td><strong>Model (logistic regression)</strong></td>
+<td><strong>My model</strong></td>
 <td style="text-align: right;"><strong>236</strong></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>€39 per date saved, about €14,400 a year.</strong></li>
-<li>The model knows <em>which</em> bookings are risky: one made 7 days ahead has a 15% chance of cancelling late, one made 200 days ahead 6%, a returning guest about 1%.</li>
+<li><strong>It saves €39 a night, about €14,400 a year.</strong></li>
+<li>It spots risky bookings: booked a week ahead, <strong>15%</strong> cancel at the last minute; booked 200 days ahead, <strong>6%</strong>; returning guests, about <strong>1%</strong>.</li>
 </ul>
 </section>
 <section id="risk" class="slide level2">
 <h2>Risk</h2>
-<p><strong>A guest is turned away on about 1 date in 5</strong> (19% of held-out dates; 72 guests over 243 dates).</p>
+<p><strong>About 1 night in 5, a guest with a booking is sent to another hotel.</strong></p>
 <ul>
-<li>The model over-predicts: it expected <strong>1,208</strong> late cancellations in 2017 and <strong>665</strong> happened. The hotel’s rate kept falling after the training period.</li>
-<li>The saving is fragile. With a tighter, equally reasonable estimate of the spread, it drops from €39 to <strong>€5 per date</strong>.</li>
-<li>The file has no hotel capacity. On dates the hotel would not fill, overselling gains nothing.</li>
+<li>The model expected too many cancellations: <strong>1,208</strong> predicted in 2017, <strong>665</strong> happened. Guests cancelled less than in earlier years.</li>
+<li>The saving is not guaranteed. With a slightly different, equally reasonable setting, it falls from €39 to <strong>€5 a night</strong>.</li>
+<li>The data does not say how full the hotel was. Extra sales only help on nights that would sell out.</li>
 </ul>
 </section>
 <section id="value" class="slide level2">
 <h2>Value</h2>
-<p><strong>Perfect foresight would be worth €236 per date, about €86,000 a year.</strong> The model captures €14,400 of that.</p>
+<p><strong>Even with the model, the hotel still loses €236 a night. Knowing exactly who will cancel would save that: about €86,000 a year.</strong></p>
 <ul>
-<li>A fancier model is not the way there: a neural network cost <strong>more</strong> on the held-out dates (€255 against €236).</li>
-<li>Cancellations come in clumps (groups, events). Explaining half of that clumping is worth about <strong>€27,800 a year</strong>, twice what the model saves today.</li>
-<li>So the next euro goes on data, not modelling: group blocks, events, and the hotel’s occupancy.</li>
+<li>A more complex model does not help: a neural network did worse (<strong>€255</strong> a night against €236).</li>
+<li>The big unknown is groups. Cancellations come in bunches, like a tour group or an event. Explaining half of that would be worth about <strong>€27,800 a year</strong>.</li>
+<li>So the next step is better data (group bookings, local events, how full the hotel is), not a fancier model.</li>
 </ul>
 
 </section>
